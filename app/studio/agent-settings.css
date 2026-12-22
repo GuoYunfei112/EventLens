@@ -1,0 +1,66 @@
+#panel:has(#agentSettings) { width:min(628px,96vw); max-height:94dvh }
+#panel:has(#agentSettings) .modal-title { padding-block:14px }
+#inside:has(#agentSettings) { padding-block:14px 16px }
+#agentSettings [hidden] { display:none }
+#agentSettings .line { flex-wrap:wrap; gap:8px }
+#agentSettings .api-mode { margin-bottom:15px }
+#agentSettings .api-mode .seg { display:grid; grid-template-columns:1fr 1fr }
+#apiStatus { font-size:14px; color:var(--soft); display:flex; align-items:center; gap:7px }
+#apiStatus::before { content:''; width:7px; height:7px; background:currentColor; border-radius:50% }
+#apiStatus[data-state="ok"] { color:var(--night-teal,#087267) }
+#apiStatus[data-state="error"],#apiError,#apiFeedback.api-error,#apiClear,#apiForget { color:var(--wine) }
+#apiError,#apiFeedback { font-size:14px; overflow-wrap:anywhere; line-height:1.6 }
+#apiError:not(:empty) { margin-top:10px }
+#apiFeedback:empty { display:none }
+#apiFeedback { color:var(--night-teal,#087267) }
+.api-editor { display:grid; align-content:start; gap:11px; min-width:0 }
+.api-fields { display:grid; grid-template-columns:1fr 1.1fr; gap:12px; min-width:0 }
+.api-toggle { display:inline-flex; gap:7px; align-items:center; font-size:15px; cursor:pointer }
+.api-toggle input { width:17px; height:17px; margin:0; accent-color:var(--wine) }
+.api-editor .field { gap:4px; min-width:0 }
+#agentSettings :is(select,input:not([type=checkbox])) {
+  border:1px solid var(--night-line,#d6dbe4);
+  border-radius:8px; padding:8px 11px; width:100%; height:39px; min-width:0;
+  color:var(--ink); font-size:15px;
+}
+#agentSettings select { padding-right:32px }
+#agentSettings :is(select,input):disabled,#agentSettings input[readonly] { background-color:var(--pale); color:var(--soft) }
+#agentSettings .fine { font-size:13px; line-height:1.55; overflow-wrap:anywhere }
+#apiHint,#apiBaseHint { margin-top:-6px }
+#agentSettings .api-actions { justify-content:flex-start }
+#apiTest { margin-left:auto }
+.api-note {
+  font-size:14px; color:var(--night-copy,#525e70); line-height:1.65;
+  background:var(--pale); border-radius:9px; padding:10px 13px;
+}
+#agentSettings .api-scope { font-size:14px; color:var(--soft) }
+#apiScope { max-width:240px }
+#apiAdvanced { border-top:1px solid var(--line) }
+#apiAdvanced summary { padding-top:12px; font-size:14px; color:var(--link-color); cursor:pointer }
+#apiAdvanced .line { margin-top:12px; font-size:14px }
+.api-limit-grid,.api-role-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0;
+}
+#agentSettings .api-foot { margin-top:12px; padding-top:12px; border-top:1px solid var(--line) }
+.api-foot .row { margin-left:auto; flex-wrap:wrap; gap:9px }
+#agentSettings .link { font-size:14px }
+@media(max-width:670px) {
+  #inside:has(#agentSettings) { padding:12px }
+  #agentSettings .api-mode .seg { width:100% }
+  #agentSettings .api-mode #apiStatus { font-size:13px }
+  #agentSettings .api-scope { gap:6px }
+  .api-editor { gap:9px }
+  #agentSettings :is(select,input:not([type=checkbox])) { font-size:16px }
+  #agentSettings .api-foot .row { gap:6px; margin-left:auto }
+  #agentSettings button { font-size:13px; padding-inline:7px; min-height:36px }
+  .api-note { font-size:13px; padding:8px 10px }
+  #agentSettings .api-foot {
+    position:sticky; bottom:-1px; background:var(--dialog-top,var(--night-paper,white));
+    padding-block:8px; margin-top:10px; gap:4px; flex-wrap:wrap;
+  }
+}
+@media(max-width:490px) {
+  .api-fields { grid-template-columns:minmax(0,1fr); gap:8px }
+  .api-limit-grid,.api-role-grid { grid-template-columns:1fr 1fr }
+  #apiScope { max-width:198px }
+}

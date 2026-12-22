@@ -1,0 +1,78 @@
+#panel:has(#compareLab) {width:min(640px,94vw);max-height:94dvh}
+#panel:has(#compareLab) .modal-title {padding-block:13px}
+#inside:has(#compareLab) {padding-block:16px}
+#compareLab .cmp-meta,#compareLab .cmp-caption,#cmpSetup:not([hidden]),#cmpClock,.cmp-fallback,.cmp-actions {
+  display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap
+}
+.cmp-meta span,.cmp-caption span,.cmp-legend {color:var(--soft);font-size:14px}
+#compareLab #cmpSwitch {display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0}
+#compareLab #cmpSwitch button.selected {color:var(--wine);background:var(--night-paper, #fff);box-shadow:0 1px 4px #293b5120}
+#cmpSetup {font-size:15px;margin-bottom:10px}
+#cmpSetup label,#cmpAsOf {display:inline-flex;align-items:center;gap:8px}
+#cmpVariant {width:148px;padding-block:5px}
+#cmpClock {font-size:14px;color:var(--night-copy, #425064);padding:8px 12px;border-radius:8px;background:var(--pale);margin-bottom:14px}
+#cmpRestore {font-size:14px;gap:5px}
+#cmpRestore .ico {width:15px}
+.cmp-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:9px}
+.cmp-0 {--series-color:var(--wine);--series-bg:#fcf2f5}
+.cmp-1 {--series-color:#08796d;--series-bg:#eaf7f4}
+.cmp-option {border-radius:11px;background:var(--series-bg);padding:11px 15px;display:grid;gap:3px}
+.cmp-option b,.cmp-option strong {color:var(--series-color)}
+.cmp-option b {font-size:15px}
+.cmp-option strong,.cmp-count b {font:650 26px/1.32 var(--num)}
+.cmp-option small,.cmp-count {color:var(--night-copy, #4c596a);font-size:14px}
+.cmp-track {height:5px;background:#1c233315;border-radius:5px;overflow:hidden;margin:3px 0 5px}
+.cmp-track i {display:block;background:var(--series-color);border-radius:inherit;height:100%}
+.cmp-next {text-align:center;margin-top:15px}
+#inside .cmp-next p {line-height:1.6;margin:8px 0 13px}
+#cmpAdvance {height:auto;min-height:44px;width:100%;white-space:normal;padding:9px 6px;line-height:1.5;font-size:15px}
+.cmp-next small {display:block;margin-top:8px;font-size:13px}
+.cmp-fallback {justify-content:center}
+.cmp-graph {position:relative;padding:4px 0;margin:8px 0 22px}
+.cmp-estimate {position:relative;height:24px;display:flex;align-items:center}
+.cmp-range,.cmp-point,.cmp-zero,.cmp-zero-label {position:absolute}
+.cmp-range {height:4px;background:var(--series-color);border-radius:3px}
+.cmp-point {transform:translateX(-50%);width:14px;height:14px;border:2px solid var(--night-line, white);border-radius:50%;background:var(--series-color)}
+.cmp-zero {border-left:1px dashed var(--night-axis, #8795a8);top:0;bottom:0}
+.cmp-zero-label {top:100%;transform:translateX(-50%);font-size:13px;color:var(--soft)}
+.cmp-legend {text-align:center}
+.cmp-partial {margin-top:8px}
+.cmp-result {border-top:1px solid var(--line);padding-top:10px;margin:12px 0 5px}
+.cmp-result .line b {color:var(--wine);font-size:17px}
+#inside .cmp-result p {margin:4px 0;font-size:16px;line-height:1.6}
+#inside #compareLab p.muted,#inside #compareLab p.fine {font-size:14px;line-height:1.6;margin:6px 0;color:var(--soft)}
+#compareLab .cmp-actions {position:sticky;bottom:0;background:var(--night-paper, white);padding:10px 0;margin:7px 0 -9px;justify-content:flex-end}
+#cmpExport {margin-right:auto;color:var(--wine);height:39px}
+#cmpApply,#cmpApplyA {min-width:100px}
+@media(max-width:530px){
+  #cmpSwitch button {padding:7px 3px}
+  #compareLab .cmp-meta {gap:2px}
+  #compareLab .cmp-actions {position:static}
+  #inside #compareLab p.muted,#inside #compareLab p.fine {font-size:13px}
+  .cmp-pair {gap:7px}
+  .cmp-option {padding:10px 9px}
+  .cmp-option small,.cmp-count,.cmp-legend {font-size:13px}
+  .cmp-option strong,.cmp-count b {font-size:22px}
+  .cmp-actions button,.cmp-fallback button {padding:0 7px;flex:1}
+  #cmpApply,#cmpApplyA {min-width:0}
+  .cmp-actions #cmpExport {padding-left:0;justify-content:flex-start;gap:4px}
+  .cmp-meta span,.cmp-caption span {font-size:13px}
+  #cmpVariant {width:120px;font-size:16px}
+  #cmpClock {gap:3px 8px;padding:8px 10px}
+  #cmpAdvance {font-size:14px}
+}
+@media(max-width:360px){
+  #cmpExport span {display:none}
+  .cmp-actions #cmpExport {flex:0 0 34px}
+  .cmp-option small {font-size:12px}
+}
+@media(max-height:805px),(max-width:530px){
+  #inside:has(#compareLab) {padding-block:12px}
+  #compareLab #cmpSwitch {margin:9px 0}
+  #cmpClock {margin-bottom:9px}
+  .cmp-option {padding-block:7px}
+  .cmp-estimate {height:20px}
+  .cmp-graph {padding:1px 0;margin:6px 0 19px}
+  .cmp-result {padding-top:7px;margin-top:8px}
+  #inside #compareLab p {line-height:1.5;margin-block:5px}
+}

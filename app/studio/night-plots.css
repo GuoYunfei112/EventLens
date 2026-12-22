@@ -1,0 +1,53 @@
+/* Both screen themes share chart geometry. Print uses the original report palette. */
+@media screen {
+  html[data-scene] {
+    --plot-a:var(--curve0);
+    --plot-b:var(--curve1);
+    --plot-c:#83adff;
+    --plot-d:#ffca77;
+    --plot-label:#adc0d6;
+    --plot-grid:#293d54;
+    --plot-zero:#526882;
+    --plot-stripe:#91b4dd22;
+    --plot-glow:#679cff4d;
+    --plot-shadow:#85b2ff28;
+  }
+  html[data-scene="day"] {
+    --plot-c:#7951a3;
+    --plot-d:#9f6212;
+    --plot-label:#52627a;
+    --plot-grid:#e6ebf1;
+    --plot-zero:#afbdcd;
+    --plot-stripe:#50699016;
+    --plot-glow:#50699028;
+    --plot-shadow:#50699020;
+  }
+  html[data-scene] .legend i[style*="#a52c4e"] {background:var(--plot-a) !important}
+  html[data-scene] .legend i[style*="#0b887e"] {background:var(--plot-b) !important}
+  html[data-scene] .sk-chart :is(span,polyline,circle):nth-of-type(1) {--series-ink:var(--plot-a)}
+  html[data-scene] .sk-chart :is(span,polyline,circle):nth-of-type(2) {--series-ink:var(--plot-b)}
+  html[data-scene] .sk-chart :is(span,polyline,circle):nth-of-type(3) {--series-ink:var(--plot-c)}
+  html[data-scene] .sk-chart :is(span,polyline,circle):nth-of-type(4) {--series-ink:var(--plot-d)}
+  html[data-scene] .sk-chart span {color:var(--series-ink) !important}
+  html[data-scene] .sk-chart text {fill:var(--plot-label)}
+  html[data-scene] .sk-chart polyline {stroke:var(--series-ink); stroke-linejoin:round}
+  html[data-scene] .sk-chart circle {fill:var(--series-ink)}
+  html[data-scene] .sk-chart path {stroke:var(--plot-grid)}
+  html[data-scene] .sk-chart path[stroke="#b8c2ce"] {stroke:var(--plot-zero)}
+  html[data-scene] #blindLab .blind-chart svg {
+    background:repeating-linear-gradient(to bottom, var(--plot-stripe) 0 1px, transparent 1px 25%);
+  }
+  html[data-scene] .blind-chart path[stroke-dasharray] {stroke:var(--plot-zero)}
+  html[data-scene] .blind-chart polyline {
+    stroke:var(--plot-c);
+    filter:drop-shadow(0 1px 3px var(--plot-glow));
+  }
+  html[data-scene="day"] .blind-chart svg {
+    --wine:var(--plot-b);
+    --teal:var(--plot-a);
+    --plot-c:#7889a4;
+  }
+  html[data-scene] :is(#mainChart,#scanChart) .scatterlayer .js-line {
+    filter:drop-shadow(0 1px 3px var(--plot-shadow));
+  }
+}

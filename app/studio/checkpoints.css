@@ -1,0 +1,68 @@
+.checkpoints {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0 0 16px;
+  padding: 12px 18px;
+  background: var(--night-paper, white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.checkpoints ol {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkpoints li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.checkpoints li:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  margin-right: 10px;
+  border-top: 1px dashed var(--night-edge, #cfd5df);
+}
+
+.checkpoints small {
+  display: block;
+  font-size: 13px;
+}
+
+.checkpoints .cp-now { color: var(--wine) }
+.checkpoints .cp-ready { color: var(--night-teal, #087268) }
+.checkpoints .cp-waiting .ico { color: var(--soft) }
+.checkpoints .cp-short small, .checkpoints .cp-short .ico { color: var(--night-amber, #92500d) }
+.cp-actions { display: flex; gap: 8px; flex-wrap: wrap }
+.cp-actions button { padding: 0 12px; gap: 3px }
+.cp-actions .ico { width: 15px }
+
+@media (max-width: 940px) {
+  .checkpoints { align-items: stretch; flex-direction: column; gap: 12px }
+  .cp-actions button { flex: 1 }
+}
+
+@media (max-width: 610px) {
+  .checkpoints { padding: 12px 8px }
+  .checkpoints li { display: block; text-align: center; font-size: 13px }
+  .checkpoints li .ico, .checkpoints li strong span, .checkpoints li:not(:last-child)::after { display: none }
+  .checkpoints small { font-size: 12px; margin-top: 3px }
+  .cp-actions button { padding: 0 6px; height: 42px }
+}
+
+@media (max-width: 385px) {
+  .checkpoints ol { grid-template-columns: 1fr; gap: 5px }
+  .checkpoints li { display: flex; text-align: left; gap: 7px }
+  .checkpoints li .ico { display: block; width: 16px }
+  .checkpoints li strong span { display: inline }
+  .checkpoints li div { flex: 1; display: flex; justify-content: space-between; flex-wrap: wrap }
+  .checkpoints small { margin-top: 0 }
+}

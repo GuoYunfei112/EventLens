@@ -1,0 +1,96 @@
+/* Research desks share the two screen palettes and scale with the map. */
+#taskMap:has(.desk-board){overflow:auto}
+.desk-board{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(15px,3cqh,30px);padding:14px clamp(12px,4cqw,30px);background:radial-gradient(circle,var(--grid-dot) .7px,transparent .9px) 50% 50%/18px 18px}
+.desk-chief{display:flex;align-self:center;gap:10px;background:linear-gradient(120deg,var(--lead-from),var(--lead-to));border:1px solid var(--lead-edge);border-radius:14px;color:var(--lead-name);padding:10px 17px;box-shadow:0 0 0 4px var(--lead-ring),0 4px 30px var(--lead-light);position:relative}
+.desk-chief .ico,.desk-chief small,.desk-parent .ico{color:var(--focus)}
+.desk-chief small{font-size:12px}
+.desk-chain{display:grid;gap:clamp(12px,3cqh,26px)}
+.desk-block{position:relative;border:1px solid var(--edge);border-radius:12px;background:var(--frame);padding:10px 13px;min-width:0;box-shadow:0 3px 9px var(--card-shadow)}
+.desk-block:before{content:'';position:absolute;bottom:100%;left:50%;height:clamp(12px,3cqh,26px);width:1px;background:var(--wire)}
+.desk-block:after{content:'';position:absolute;top:-6px;left:calc(50% - 3px);width:5px;height:5px;border-bottom:1px solid var(--wire);border-right:1px solid var(--wire);transform:rotate(45deg)}
+.desk-block.done,.desk-block.start{border-color:var(--lead-edge)}
+.desk-block.done:before,.desk-block.start:before{background:var(--focus)}
+.desk-node{gap:6px;text-align:left;color:var(--soft);font-size:12px;justify-content:center;min-width:0}
+.desk-node .ico{width:14px;height:14px}
+.desk-parent{width:100%;color:var(--ink);font-size:15px;justify-content:flex-start;font-weight:650}
+.desk-parent small{margin-left:auto;font-size:12px;color:var(--soft)}
+.desk-parent .ico{width:17px;height:17px}
+.desk-leaves{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:10px 0 1px}
+.desk-leaves em{font-style:normal;color:var(--quiet)}
+.desk-leaves button{flex:1;background:var(--pale);height:34px;border-radius:6px;gap:4px}
+.desk-node i,.desk-key i{display:inline-block;border-radius:50%;width:5px;height:5px;background:var(--quiet)}
+.desk-node.done i,.desk-key i,.desk-node.start i{background:var(--focus)}
+.desk-node.done,.desk-node.start,.desk-parent:is(.start,.done) small{color:var(--focus)}
+.desk-leaves button.done{background:var(--night-mint-bg)}
+.desk-leaves button.pending{color:var(--night-amber);background:var(--night-amber-bg)}
+.desk-leaves :is(.idle,.waiting) i{display:none}
+.desk-node.live,.desk-leaves button:hover,.desk-leaves button.start{outline:1px solid var(--focus);outline-offset:1px;box-shadow:0 0 14px var(--lead-light)}
+.desk-key{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--soft);font-size:12px}
+.desk-key span:first-child:before{content:'Ⅱ ';color:var(--focus)}
+@media(prefers-reduced-motion:no-preference){.desk-node.start i{animation:deskPulse 1s infinite alternate}@keyframes deskPulse{to{box-shadow:0 0 0 4px var(--lead-ring),0 0 9px var(--focus)}}}
+@container starmap (max-width:405px){.desk-leaves .ico{display:none}.desk-block{padding:8px 10px}.desk-leaves button{font-size:12px}}
+@container starmap (max-height:472px){.desk-board{gap:13px;padding-block:9px}.desk-chain{gap:13px}.desk-block{padding-block:8px}.desk-leaves{padding-top:6px}.desk-key{display:none}.desk-chief{padding:6px 12px}.desk-leaves button{height:29px}}
+@container starmap (min-width:610px){
+ .desk-board{padding-inline:7%;gap:28px}.desk-chain{gap:26px}
+ .desk-block{padding:14px 18px}.desk-node{font-size:15px}.desk-leaves button{height:42px;gap:9px}.desk-parent{font-size:18px}
+ .desk-block:before{height:27px}.desk-chief{font-size:19px;padding:13px 26px}
+}
+@container starmap (min-width:610px) and (max-height:576px){.desk-chain,.desk-board{gap:17px}.desk-leaves{padding-top:6px}.desk-block:before{height:17px}.desk-block{padding-block:8px}.desk-leaves button{height:32px}.desk-key{display:none}}
+#netSource{color:var(--soft);gap:4px;font-size:13px}
+#netSource .ico{width:16px}
+#netSource[aria-pressed=true]{color:var(--focus);font-weight:600}
+#eventBook{gap:6px;color:var(--focus);font-weight:620}
+.desk-json{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:var(--pale);font-size:13px;max-height:44dvh;overflow:auto}
+.desk-settings h3{margin-top:12px}
+.desk-settings #toggleSources{margin-top:20px}
+.desk-fig{margin:13px 0;padding:15px 17px;border-radius:12px;background:var(--pale);border:1px solid var(--line)}
+.desk-title,.desk-rank,.desk-links,.desk-days{display:flex;align-items:center;gap:10px}
+.desk-title{justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.desk-title b{font-size:15px}
+.desk-fig small,.desk-source small{font-size:12px}
+.desk-rank{font-size:14px;margin:6px 0;display:grid;grid-template-columns:minmax(72px,20%) 1fr 46px 65px}
+.desk-rank span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.desk-rank div{height:7px;background:var(--wash);border-radius:10px}
+.desk-rank i{display:block;height:100%;border-radius:inherit;background:var(--focus)}
+.desk-rank b,.desk-rank small{text-align:right;font-variant-numeric:tabular-nums}
+.desk-days{flex-wrap:wrap;gap:7px;margin-top:12px;max-height:176px;overflow:auto}
+.desk-days button{flex:1;min-width:74px;padding:7px 9px;border-radius:8px;background:var(--frame);border:1px solid var(--edge);display:grid;gap:2px;text-align:center}
+.desk-days b{font:600 14px var(--num)}
+.desk-days button:hover{color:var(--focus);border-color:var(--focus)}
+.desk-links{flex-wrap:wrap;gap:10px 16px;margin-block:12px}
+.desk-links button{gap:5px;font-size:14px}
+.desk-extra{border-bottom:1px solid var(--line);padding:10px 0;overflow:auto}
+.desk-extra summary{cursor:pointer;font-size:14px;color:var(--link-color);font-weight:560}
+.desk-source{display:grid;gap:4px;margin:10px 0;padding-top:10px;border-top:1px solid var(--line)}
+.desk-source a{color:var(--ink);text-underline-offset:4px;line-height:1.55}
+.desk-source .link{justify-self:start;font-size:13px}
+.desk-extra p,.desk-source p{color:var(--soft);font-size:14px}
+@media(max-width:1250px){#records span+span,#openResearch span+span{display:none!important}.top .tools{gap:10px}}
+@media(max-width:1050px){.top .tools #eventBook span+span{display:none}.top{gap:18px}}
+@media(max-width:730px){#netSource .ico,#chatForm #skillButton .ico{display:none}#chatForm .compose-foot{gap:9px}.desk-fig{padding:12px}.desk-rank{gap:5px;grid-template-columns:74px 1fr 39px 55px}.desk-links button{font-size:13px}.desk-rank small{font-size:11px}#eventBook{width:19px}}
+@media(max-width:400px){#chatForm .compose-foot #chatSend{padding-inline:10px;font-size:13px}#netSource{font-size:12px}.top .tools{gap:8px}.top .brand{gap:5px}}
+@media(max-width:360px){.top .tools{gap:6px}.top .tools #help{display:none}#chatForm .compose-foot{gap:6px}}
+@media print {#eventBook{display:none}}
+
+
+/* Use the full canvas, keeping the flow and its legend on one centre line. */
+html[data-scene] #taskMap:has(> .desk-board){display:block;overflow:auto;padding:0}
+#taskMap > .desk-board{box-sizing:border-box;width:100%;margin-inline:auto;align-items:center}
+.desk-board > .desk-chain{width:min(100%,680px);grid-template-columns:minmax(0,1fr)}
+.desk-board .desk-chief,.desk-board .desk-node{align-items:center}
+.desk-board .desk-leaves button{white-space:nowrap;justify-content:center}
+.desk-board .desk-parent small{font-weight:500}
+@container starmap (min-width:440px){
+ .desk-board .desk-leaves{gap:9px}
+ .desk-board .desk-block{padding-inline:16px}
+ .desk-board .desk-leaves button{gap:6px;border-radius:8px}
+}
+@container starmap (max-width:425px){.desk-board .desk-leaves .ico{display:none}}
+@container starmap (max-width:330px){.desk-board .desk-leaves button{gap:2px;font-size:11px;padding-inline:0}.desk-board .desk-leaves{gap:3px}}
+.desk-board .desk-leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.desk-board .desk-leaves button{padding-inline:2px;font-size:12px;gap:4px}
+.desk-board .desk-node.skipped{color:var(--quiet);opacity:.72}
+.desk-board .desk-key span:first-child:before{content:'○';color:var(--quiet)}
+@container starmap (min-width:610px){.desk-board .desk-leaves button{font-size:14px}}
+@container starmap (max-height:530px){.desk-board{gap:13px;padding-block:8px}.desk-board .desk-chain{gap:13px}.desk-block:before{height:13px}.desk-board .desk-key{display:none}.desk-board .desk-block{padding-block:6px}.desk-board .desk-leaves{padding-top:5px}.desk-board .desk-leaves button{height:28px}}
+.desk-multi{display:grid;gap:2px}.desk-board .desk-multi button{height:auto;min-height:22px;white-space:normal}

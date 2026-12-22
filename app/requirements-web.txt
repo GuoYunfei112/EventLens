@@ -1,0 +1,12 @@
+# EventLens Fusion, 64-bit Python 3.12 or 3.13 (Windows / macOS)
+duckdb==2.0.1
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.18.1
+statsmodels==0.15.0
+dash==4.5.2
+plotly==7.2.0
+requests==2.34.2
+akshare==1.20.81
+baostock==0.9.4
+beautifulsoup4==4.15.0

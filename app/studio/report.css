@@ -1,0 +1,37 @@
+/* Supporting tables and text in the research assistant. */
+#inside .question-menu button{display:grid;width:100%;grid-template-columns:28px 84px minmax(0,1fr) 16px;gap:10px;align-items:center;white-space:normal;text-align:left;line-height:1.6;font-size:15px;color:var(--ink);padding:13px 6px;font-weight:500}
+#inside .question-menu button+button{border-top:1px solid var(--line)}
+#inside .question-menu button:hover{color:var(--wine);background:var(--night-pale, #f5f7f9)}
+#inside .question-menu small{color:var(--soft);font-size:13px}
+#inside .question-menu .item-index{font:600 14px/1 var(--num);color:var(--wine)}
+#inside .question-menu .ico{color:var(--night-soft, #8f9aab);width:15px}
+.formatted-answer{min-width:0;font-size:16px;line-height:1.78;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
+.formatted-answer>p,.answer-body .formatted-answer p{font-size:inherit;line-height:inherit;margin:.6em 0;white-space:normal}
+.formatted-answer strong{font-weight:650;color:var(--ink)}
+.formatted-answer h3,.formatted-answer h4,#inside .formatted-answer h3{font-size:19px;color:var(--ink);line-height:1.55;margin:1.15em 0 .4em}
+.formatted-answer h4{font-size:17px}
+.formatted-answer :is(ul,ol){padding-left:1.55em;margin:.55em 0}
+.formatted-answer li{padding-left:.3em;line-height:1.76;margin:.38em 0}
+.formatted-answer li::marker{font-weight:650;color:var(--wine)}
+.formatted-answer li>ol,.formatted-answer li>ul{margin:.2em 0}
+.formatted-answer blockquote{margin:12px 0;padding:9px 16px;background:var(--night-pale, #f2f5f9);color:var(--night-copy, #364252);border-left:3px solid var(--teal)}
+.formatted-answer hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.formatted-answer code{font-size:.9em;font-family:ui-monospace,Menlo,monospace;background:var(--night-pale, #f0f3f6);padding:1px 4px;border-radius:3px}
+.formatted-answer pre,.formatted-answer .answer-table,.formatted-answer div.answer-math{overflow-x:auto;max-width:100%;margin:14px 0}
+.formatted-answer pre,.formatted-answer div.answer-math{background:var(--night-pale, #f6f8fa);padding:10px 15px}
+.formatted-answer pre code{background:none;font-size:14px;padding:0}
+.formatted-answer .answer-math{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em}
+.formatted-answer div.answer-math{white-space:pre;text-align:center}
+.formatted-answer .answer-table table{width:100%;font-size:15px;border-collapse:collapse;border-block:1px solid var(--line)}
+.formatted-answer .answer-table th,.formatted-answer .answer-table td{padding:9px 10px;text-align:right;white-space:nowrap;color:var(--ink);background:var(--night-paper, white);border:0}
+.formatted-answer .answer-table :is(th,td):first-child{text-align:left}
+.formatted-answer .answer-table th{font-weight:600;background:var(--night-pale, #f5f7f9);border-bottom:1px solid var(--line)}
+.model-line .formatted-answer{font-size:14px}
+.formatted-answer>:first-child{margin-top:6px}
+.formatted-answer>:last-child{margin-bottom:0}
+@media(max-width:560px){
+  #inside .question-menu button{grid-template-columns:23px minmax(0,1fr) 16px;gap:3px 6px;padding:11px 0;font-size:14px}
+  #inside .question-menu button span:nth-child(3){grid-area:2/2/3/4}
+  .formatted-answer{font-size:15px}
+  .formatted-answer .answer-table :is(td,th){padding:8px 6px;font-size:13px}
+}

@@ -1,0 +1,35 @@
+#panel:has(#sensitivity) { width:min(600px,95vw);max-height:94dvh }
+#panel:has(#sensitivity) .modal-title { padding-block:14px }
+#inside:has(#sensitivity) { padding-block:15px }
+.sense-meta,.sense-controls {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.sense-meta span,.sense-head,.sense-foot {color:var(--soft);font-size:14px}
+.sense-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0 8px}
+.sense-summary div {background:var(--night-pale, #f4f5f8);border-radius:10px;text-align:center;padding:9px 0;color:var(--soft);font-size:14px}
+.sense-summary strong {display:block;color:var(--ink);font:650 25px/1.4 var(--num)}
+.sense-summary div:nth-child(2) {background:var(--night-coral-bg, #fbedf1)}
+.sense-summary #senseValue {color:var(--wine)}
+#senseReadout {font-size:15px;min-height:1.6em}
+.sense-controls {margin:14px 0 7px;border-top:1px solid var(--line);padding-top:10px}
+.sense-controls button {min-height:32px;min-width:38px}
+.sense-head,.sense-row {display:grid;grid-template-columns:1.45fr 1fr 1fr;align-items:center;text-align:right;padding:5px 12px}
+.sense-head span:first-child,.sense-row span:first-child {text-align:left}
+.sense-row {border-radius:8px;cursor:pointer;min-height:44px;font-size:15px}
+.sense-row:hover {background:var(--pale)}
+.sense-row:has(:checked){background:var(--night-coral-bg, #fbeef2);color:var(--wine)}
+.sense-row:has(:checked) span:nth-child(2) {color:var(--night-soft, #796c75);text-decoration:line-through}
+.sense-row:has(:checked) span:last-child {font-weight:650}
+.sense-row span:first-child {display:flex;align-items:center;gap:9px}
+.sense-row input {margin:0;width:17px;height:17px;accent-color:var(--wine);cursor:pointer}
+.sense-foot {margin-top:9px;padding:9px 12px;background:var(--night-pale, #f6f7fa);border-radius:8px;line-height:1.65}
+#sensitivity details {margin-top:10px}
+#sensitivity details summary {font-size:14px;}
+@media(max-width:520px) {
+  .sense-meta,.sense-controls,#senseReadout {font-size:14px}
+  .sense-head,.sense-row {padding-inline:5px;font-size:13px;grid-template-columns:1.65fr 1fr 1fr}
+  .sense-row span:first-child {gap:5px}
+  .sense-summary {gap:5px}
+  .sense-summary div,.sense-head,.sense-meta span {font-size:12px}
+  .sense-summary strong {font-size:clamp(16px,5.2vw,22px)}
+  .sense-foot {font-size:13px}
+  #panel:has(#sensitivity) h2 {font-size:17px}
+}

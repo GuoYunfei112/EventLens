@@ -1,0 +1,50 @@
+/* Local additions only. Reuse colors, tables, controls and the original desk map. */
+#fusionOffer {margin-bottom:12px}
+#fusionOffer .line,.fusion-setup .line {gap:10px;flex-wrap:wrap}
+#fusionOffer .fine {margin-top:6px}
+#panel:has(#fusionSetup) {width:min(670px,95vw)}
+#fusionSetup [hidden]{display:none!important}
+.fusion-setup select,.fusion-setup input[type=number] {width:100%;min-width:0;color:var(--ink);background:var(--frame);border:1px solid var(--edge);border-radius:6px;height:36px;padding:5px 9px}
+.fusion-setup .field {min-width:0;display:grid;gap:5px}
+.fusion-setup .param-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:8px 0 16px}
+.fusion-setup .skill-presets,.fusion-setup .skill-presets span {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fusion-setup .skill-presets {margin:12px 0;gap:8px 13px}
+.fusion-setup a,.fusion-turn a {color:var(--focus);text-underline-offset:3px}
+.fusion-setup .skill-presets a {display:inline-flex}
+.fusion-setup .skill-presets .ico {width:14px;height:14px}
+.fusion-setup .fusion-drop {border:1px dashed var(--edge);background:var(--pale);padding:16px;display:grid;justify-items:center;gap:4px;cursor:pointer;border-radius:8px;position:relative;margin-top:8px}
+.fusion-drop:focus-within,.fusion-drop:hover {outline:1px solid var(--focus)}
+.fusion-drop input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.fusion-setup summary,.fusion-turn summary,.fusion-log summary {cursor:pointer;color:var(--focus);font-size:14px}
+.fusion-setup .fine,.fusion-log .fine,.fusion-turn .answer-body .fine,.fusion-setup small {font-size:13px;color:var(--soft);line-height:1.6}
+#fusionFileInfo {overflow-wrap:anywhere;max-height:96px;overflow:auto}
+#fusionIssue {color:var(--night-amber,#995030)}
+.fusion-selection {display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.fusion-selection button {font-size:13px;color:var(--focus);min-width:0;overflow:hidden;white-space:nowrap;justify-content:flex-start}
+.fusion-selection button:last-child{margin-left:auto;flex:none;color:var(--soft)}
+.fusion-selection .ico{flex:none;height:14px;width:14px}
+.fusion-board .desk-leaves {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(134px,100%),1fr))}
+.fusion-board .desk-parent {display:flex;align-items:center}
+.fusion-board .desk-leaves button {width:100%;padding:5px;justify-content:center;gap:4px}
+.fusion-board .desk-leaves span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fusion-board .desk-leaves :is(small,i) {flex:none}
+.fusion-board .desk-leaves small {font-size:11px}
+.fusion-turn .reply-label {flex-wrap:wrap}
+.fusion-turn .sk-output {min-width:0;overflow-wrap:anywhere}
+.fusion-turn .sk-output p {font-size:14px}
+.fusion-turn .sk-output details {margin-top:8px}
+.fusion-turn .desk-json,.fusion-log .desk-json {max-height:290px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.fusion-links {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:14px;max-width:100%;min-width:0}
+.fusion-links a {display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start;line-height:1.5}
+.fusion-turn .sk-table {max-height:360px;overflow:auto}
+.fusion-turn .sk-table td.fusion-copy {max-width:25em;min-width:9em;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.fusion-turn .sk-table td,.fusion-turn .sk-table th {padding-inline:6px}
+.fusion-turn .sk-table td:first-child {min-width:5em}
+.fusion-turn .sk-table td:first-child.fusion-copy {min-width:8em}
+.fusion-turn .sk-table tr :is(th,td):last-child {text-align:left}
+.fusion-log .sk-output .line {flex-wrap:wrap;gap:4px}
+.fusion-log .sk-output p {font-size:14px}
+@media(max-width:490px){
+  .fusion-turn .answer-tools {gap:11px}
+  .fusion-setup .param-grid {grid-template-columns:1fr}
+}

@@ -1,0 +1,84 @@
+/* Financial tools share the dashboard's typography and controls. */
+#skillButton{padding:2px 0;gap:4px;font-size:14px;color:var(--night-copy, #27485b);flex:none}
+#skillButton .ico{width:16px}
+#skillButton:hover,.skill-presets button:hover{color:var(--wine)}
+#panel:has(#skillSheet){width:min(735px,95vw)}
+#skillSheet [hidden]{display:none!important}
+#skillSheet{font-size:14px;line-height:1.6;min-width:0}
+#skillSheet b{color:var(--ink)}
+#skillSheet .fine,#inside #orderPreview,#skillSheet small{font-size:13px;color:var(--soft);line-height:1.6}
+#skillSheet .skill-settings{padding:12px 16px;border-radius:7px;background:var(--night-pale, #f4f7f9)}
+#skillSheet :is(input:not([type=checkbox]),select){height:35px;border:1px solid var(--night-edge, #cdd5df);background:var(--night-paper, white);border-radius:5px;min-width:0;max-width:100%;padding:5px 8px;font-size:14px;color:var(--ink)}
+#skillSheet :is(.code-choices,.skill-group>div,.skill-presets,.skill-consent){display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+#skillSheet input[type=checkbox]{width:15px;height:15px;accent-color:var(--wine);margin:0;flex:none}
+#skillSheet label:not(.field){display:flex;align-items:center;gap:5px;cursor:pointer}
+.skill-consent{margin:10px 0 2px}
+#skillSheet .skill-section{margin:16px 0 8px}
+#skillSheet .skill-presets{margin-bottom:12px;gap:6px}
+.skill-presets button{color:var(--night-copy, #40556e);font-size:13px;border:1px solid var(--night-line, #d4dde5);background:var(--night-paper, #fff);border-radius:5px;padding:5px 9px}
+#skillSheet .skill-saved{margin:8px 0;gap:10px}
+#skillSheet .skill-saved select,.skill-save input{flex:1}
+.skill-group{display:grid;grid-template-columns:104px 1fr;padding:9px 0;border-top:1px solid var(--line)}
+#skillSheet fieldset{min-width:0;margin:10px 0 4px;border:1px solid var(--line);border-radius:6px;padding:9px 13px 14px}
+#skillSheet legend{font-weight:600;color:var(--night-ink, #254559);padding:0 6px}
+#skillSheet .param-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 13px;margin-top:8px}
+#skillSheet .param-grid label{font-size:13px}
+#skillSheet .skill-save{margin:15px 0 5px;gap:8px}
+#skillSheet footer{position:sticky;bottom:-1px;z-index:3;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;background:var(--night-paper, white);margin:12px 0 -10px}
+#skillIssue{color:var(--wine);font-size:13px}
+#runSkills{flex:none}
+.sk-output{border:1px solid var(--line);border-radius:6px;margin:12px 0 8px;padding:12px 15px;min-width:0}
+.sk-output strong{font-size:15px}
+.sk-output .line{margin-bottom:8px}
+.sk-output summary,.sk-trace summary{cursor:pointer;color:var(--soft);font-size:13px;font-weight:500}
+.sk-output details,.sk-trace{font-size:13px;line-height:1.7;color:var(--soft);margin:8px 0 0;overflow-wrap:anywhere}
+.sk-trace p{font-size:13px;margin:5px 0}
+.sk-table{overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.sk-table table{font-size:13px;min-width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sk-table :is(th,td){font-size:13px;padding:7px 9px;background:none;white-space:nowrap;text-align:right;border-bottom:1px solid var(--line);line-height:1.6;color:var(--ink)}
+.sk-table th{background:var(--night-pale, #f3f6f8);color:var(--soft);font-weight:500}
+.sk-table :is(th,td):first-child{text-align:left}
+.sk-table :is(th,td):only-child{white-space:normal}
+.sk-chart svg{width:100%;display:block;margin:4px 0;fill:#687589;font:11px var(--num)}
+.sk-chart div{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.sk-limits{margin:8px 0;padding:9px 12px;border-left:3px solid var(--night-coral-edge, #bc7826);background:var(--night-amber-bg, #fff8ed);color:var(--night-amber, #7e4b1b);font-size:14px;line-height:1.65}
+#taskMap .node-copy small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#taskMap .node-copy{flex:1;grid-template-columns:minmax(0,1fr)}
+#taskMap .node-icon{flex-shrink:0}
+@media(max-width:1140px){#contextButton span+span{display:none}}
+@media(max-width:640px){
+#skillSheet .param-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.skill-group{display:block}
+.skill-group b{display:block;margin-bottom:5px}
+#skillSheet .skill-settings{padding:10px}
+#skillSheet .skill-settings .line{flex-wrap:wrap}
+#conversation .compose-foot{gap:9px;flex-wrap:wrap}
+#skillButton,#chatMode{font-size:13px}
+#skillButton .ico,#contextButton{display:none}
+.sk-output{padding:9px}
+.sk-chart svg{font-size:14px}
+#chatSend{min-width:68px}
+}
+.skill-fig{margin:18px 22px 12px 35px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:var(--night-paper, #fbfcfd)}
+.skill-fig .line{margin-bottom:10px}
+.skill-fig p{font-size:13px;color:var(--soft);margin:6px 0;line-height:1.65}
+.skill-fig .sk-chart svg{font-size:16px}
+.skill-fig .sk-chart div{font-size:12px}
+#skillSheet footer .primary{white-space:nowrap}
+#skillSheet .param-grid :is(input,select){width:100%}
+@media(max-height:740px){.skill-fig{margin-top:10px}}
+
+
+.skill-brief .sk-table{margin:8px 0 12px}
+.skill-brief .brief-head p span{white-space:normal;overflow-wrap:anywhere}
+.skill-brief .sk-table th,.skill-brief .sk-table td{white-space:normal;overflow-wrap:anywhere}
+.skill-brief .sk-table th:only-child,.skill-brief .sk-table td:only-child{text-align:left;line-height:1.65}
+.skill-brief .sk-chart{break-inside:avoid}
+@media print{
+  .skill-brief .sk-table{max-height:none;overflow:visible}
+  .skill-brief .sk-table table{width:100%;min-width:0;table-layout:fixed}
+  .skill-brief .sk-table td,.skill-brief .sk-table th{padding:3pt}
+  .skill-brief .sk-chart svg{max-height:55mm}
+  .skill-brief .sk-chart{print-color-adjust:exact}
+}
+

@@ -1,0 +1,82 @@
+{
+  "requested_as_of": "2026-11-06",
+  "retrieved_at": "2026-11-08T15:17:42.762460+00:00",
+  "sources": [
+    {
+      "dataset": "sh000001",
+      "source": "课程 findata_lib._tx_kline / 腾讯日K（逐年分页）",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "rows": 2046,
+      "end": "2026-11-06"
+    },
+    {
+      "dataset": "sh000300",
+      "source": "课程 findata_lib._tx_kline / 腾讯日K（逐年分页）",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "rows": 2046,
+      "end": "2026-11-06"
+    },
+    {
+      "dataset": "sz399006",
+      "source": "课程 findata_lib._tx_kline / 腾讯日K（逐年分页）",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "rows": 2046,
+      "end": "2026-11-06"
+    },
+    {
+      "dataset": "sh000905",
+      "source": "课程 findata_lib._tx_kline / 腾讯日K（逐年分页）",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "rows": 2046,
+      "end": "2026-11-06"
+    },
+    {
+      "dataset": "sh000012",
+      "source": "课程 findata_lib._tx_kline / 腾讯日K（逐年分页）",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "rows": 2046,
+      "end": "2026-11-06"
+    },
+    {
+      "dataset": "bond_rates",
+      "source": "东方财富 / 中债收益率（课程 AkShare 同源接口）",
+      "url": "https://datacenter.eastmoney.com/api/data/get",
+      "rows": 2249,
+      "end": "2026-11-06"
+    },
+    {
+      "dataset": "yield_curve",
+      "source": "中国债券信息网中债国债到期收益率",
+      "url": "https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/showCbrc?date=2026-11-06&locale=zh_CN",
+      "rows": 8,
+      "end": "2026-11-06"
+    }
+  ],
+  "sha256": {
+    "bond_rates.csv": "b43e1060f5bee4c8e764bdadeddeee2ea75ce66603abf91604f30e763ab1daf1",
+    "rates_page_1.json": "7f0739fe16f88d2d142e4af8b83e765dc1ce8e73c5df3fa982051909846afa72",
+    "rates_page_2.json": "ba836ad799a2a4ad3d982bdb9b7ee1a7301e2edec3d45da0e76b5c08126a570f",
+    "rates_page_3.json": "6a2ed0b79b653505f2e8f248b027eee9955ff23037e609aacd309a0fdcd77a9f",
+    "rates_page_4.json": "d20ecd802b2bcef5aea4d12398d392ea8b7610ad66c2ae00b64c4fe06fd666f6",
+    "rates_page_5.json": "d684083643a95dcd8641cef29bf3c346e00c8b91e00c814862ada64a98ede8df",
+    "sh000001.csv": "53889ac8e5d90f423d0bf783b4075fe1803dbf891071bf8d8aa3c3de4bb28078",
+    "sh000012.csv": "c35396d8b480ae2c0933418a39a41d0878caf49b548f5377f027de6bac1cf3c2",
+    "sh000300.csv": "3816ea903cf7a3c51da9fd8815ec255a7c433ca4b116dc90908bcba2c472f448",
+    "sh000905.csv": "fa6e9a6c9d346c4a5ce46270435c85d115dc3d476779c11d06af0c7b15dd289d",
+    "sina_sh000001.json": "2edc737e111fe3c9e9bacf04b3caeffebccbb71aa97b1e3254d6654088de7386",
+    "sina_sh000012.json": "37af44e35d8a72a805b08a56cb8088d64d17628256014068c42e93b7a0925d11",
+    "sina_sh000300.json": "b9f12e9cb1a9de5202ebc2218888d10ed1e4b1f298571d43bc9b283e9c64156c",
+    "sina_sh000905.json": "ecab0f8ea3c24221331ded607b46949efbdc1f9b4fa6d2fd0ce68fdeb87f4ab1",
+    "sina_sz399006.json": "785ec7ce753305b76c915f20f886ba4096f6ab48b81ea21162a40c156eed002e",
+    "sz399006.csv": "ab7518d500775289d67ea91f6fbc20d7c043f6374a2b92ab64aac6255d877852",
+    "yield_curve.csv": "bf5fa30ee2d270961ff3573ede7904007bdbb36176f1d05261fff1e8ba1b8a73",
+    "yield_curve_source.html": "2404538c38f4a6b28a2814ab950b6cc23a554f7633b23ae38f28c9443baa391a"
+  },
+  "crosscheck": "腾讯与新浪收盘逐日交叉验证；细节见 data/crosscheck.csv；源精度不同允许0.011点误差",
+  "audit_sha256": {
+    "anomaly_crosscheck.csv": "aa32760276f7bff8ca5db2d3138734d9fb1930eeac25479d76f8b435ac9ed031",
+    "crosscheck.csv": "c3f911250be092e7465b72892572cf9e2622ce1aba93c141f0454a927d5218ac",
+    "first_version_comparison.csv": "efe31226f328fcb01a173ebdb27e29dc2585bbdc8965dd4c102bf639d5c9dee5"
+  },
+  "course_library_sha256": "e39b81bbd89cc00866cdb0ff618f8877e000c44d0387bff8c69158b466518a4f"
+}

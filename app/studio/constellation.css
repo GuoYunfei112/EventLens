@@ -1,0 +1,244 @@
+/* Both palettes use the same task buttons, connecting paths and animation. */
+html[data-scene=night] #taskMap{
+  --orbit-accent:#46e1ca;--orbit-idle:#91baff;--orbit-muted:#9fb3ce;--orbit-bg:#0c1627;
+  --orbit-light:#16425a55;--orbit-scroll:#37506c;--orbit-divider:#20344a;--orbit-ink:#e1efff;
+  --orbit-hover:#1a354a;--orbit-join:#3b536e;--orbit-wait:#ffb095;--orbit-live:#92c2ff;
+  --orbit-rail:#2f5065;--orbit-dot:#08192a;--grid-dot:#7198c32b;--wire:#426283;
+  --wire-spark:#93bffc;--wire-done:#2d9f9d;--wire-paused:#dc8c72;--wire-run:#cbfff9;
+  --wire-glow:#44fff0;--chip-ink:#86b2ed;--chip-edge:#385574;--chip-complete:#257e83;
+  --chip-wait:#ffad8e;--chip-wait-line:#9d6358;--chip-light:#355b8360;--chip-base:#0d1c30;
+  --chip-shadow:#14293980;--chip-inset:#507dc217;--chip-mark:#0f2431;--mode-name:#b8fff5;
+  --mode-bg:#1b4f51;--mode-alert:#ffceb6;--mode-warning:#653e37;--chip-title:#d7fffa;
+  --chip-hot:#7dffeb;--chip-from:#217f82;--chip-to:#0a303e;--chip-outer:#2ecebc1c;
+  --chip-glow:#46e1ca56;--lead-from:#15575e;--lead-to:#0b2534;--lead-edge:#51d1bd99;
+  --lead-inset:#43e7d22e;--lead-ring:#40c9b91f;--lead-light:#4af8de30;--lead-name:#edfffe;
+  --lead-outline:#46e1ca3b;--lead-over-top:#257079;--lead-over-bottom:#11384a;
+  --skill-bg:#0d2034;
+}
+html[data-scene=day] #taskMap{
+  --orbit-accent:#c31e40;--orbit-idle:#576e90;--orbit-muted:#616e82;--orbit-bg:white;
+  --orbit-light:#fff2f5b5;--orbit-scroll:#ced4de;--orbit-divider:#e6e9ee;--orbit-ink:var(--ink);
+  --orbit-hover:#fff2f5;--orbit-join:#a6b4ca;--orbit-wait:#9c580d;--orbit-live:#ad1433;
+  --orbit-rail:#d9dee8;--orbit-dot:white;--grid-dot:#6f83a526;--wire:#b7c3d4;--wire-spark:#738bb2;
+  --wire-done:#da758b;--wire-paused:#bc751a;--wire-run:#f64a63;--wire-glow:#ec4369;
+  --chip-ink:#536988;--chip-edge:#c4cfdf;--chip-complete:#e09dad;--chip-wait:#975411;
+  --chip-wait-line:#d4a059;--chip-light:#f2f5fa99;--chip-base:white;--chip-shadow:#e6eaf361;
+  --chip-inset:#41587b0a;--chip-mark:white;--mode-name:#a61230;--mode-bg:#ffe4eb;
+  --mode-alert:#864704;--mode-warning:#fff1df;--chip-title:#921631;--chip-hot:#ae1131;
+  --chip-from:#ffe0e7;--chip-to:#fffafb;--chip-outer:#cd234712;--chip-glow:#c2204330;
+  --lead-from:#fff0f3;--lead-to:white;--lead-edge:#da8298;--lead-inset:#c31e400e;
+  --lead-ring:#d819410b;--lead-light:#ca12351e;--lead-name:#64172a;--lead-outline:#d9254729;
+  --lead-over-top:#ffe0e6;--lead-over-bottom:#fff7f9;--skill-bg:white;
+}
+.el-lines { display:none }
+html[data-scene] #taskMap {
+  --aqua:var(--orbit-accent);
+  --ice-node:var(--orbit-idle);
+  --fog:var(--orbit-muted);
+  --atlas:var(--orbit-bg);
+  background:radial-gradient(ellipse at 50% 47%, var(--orbit-light), transparent 72%),var(--atlas);
+  container:starmap / size;
+  scrollbar-color:var(--orbit-scroll) transparent;
+}
+html[data-scene] #taskMap .network {
+  min-width:0;
+  --rowH:clamp(52px,8dvh,67px);
+}
+html[data-scene] #taskMap :is(.node,.root-node) {
+  background:none;
+  border-color:var(--orbit-divider);
+  color:var(--orbit-ink);
+}
+html[data-scene] #taskMap :is(.node,.root-node):hover,
+html[data-scene] #taskMap .node.current-step {background:var(--orbit-hover)}
+html[data-scene] #taskMap :is(.node,.root-node) small {color:var(--fog)}
+html[data-scene] #taskMap .node {--connector:var(--orbit-join)}
+html[data-scene] #taskMap .node .node-icon {color:var(--ice-node)}
+html[data-scene] #taskMap .node.done {--connector:var(--aqua)}
+html[data-scene] #taskMap .node.pending {--connector:var(--orbit-wait)}
+html[data-scene] #taskMap .node:is(.current-step,.start,.interpreting) {--connector:var(--orbit-live)}
+html[data-scene] #taskMap .node:is(.done,.pending,.start,.interpreting) :is(small,.node-icon) {color:var(--connector)}
+html[data-scene] #taskMap :is(.root-node>.ico,.phase) {color:var(--aqua)}
+html[data-scene] #taskMap .tree::before {background:var(--orbit-rail)}
+html[data-scene] #taskMap .node-dot {border-color:var(--orbit-dot)}
+html[data-scene] #taskMap .root-node>span:nth-child(2) {min-width:0}
+html[data-scene] #taskMap .root-node small {white-space:normal;overflow-wrap:anywhere}
+@media(max-width:880px) {
+  html[data-scene] #taskMap {flex:none;height:clamp(412px,62dvh,535px)}
+}
+
+/* Scale against the actual space available after the replay controls have laid out. */
+@container starmap (min-width:324px) and (min-height:354px) {
+  #taskMap .el-orbit {
+    --chip:clamp(42px,11cqmin,66px);
+    --core:clamp(98px,26cqmin,150px);
+    --lift:clamp(15px,4cqmin,23px);
+    --font-node:clamp(13px,3.45cqmin,20px);
+    --font-detail:clamp(11.5px,2.95cqmin,16px);
+    position:relative;
+    isolation:isolate;
+    height:100%;
+    width:100%;
+    background:radial-gradient(circle,var(--grid-dot) .7px,transparent .9px) 50% 50%/19px 19px;
+  }
+  #taskMap .el-orbit .tree {
+    display:contents;
+  }
+  #taskMap .el-orbit .tree::before,
+  #taskMap .el-orbit .node::before,
+  #taskMap .el-orbit .node::after,
+  #taskMap .el-orbit .node-dot {display:none}
+  #taskMap .el-lines {
+    display:block;
+    pointer-events:none;
+    position:absolute;
+    width:100%;
+    height:100%;
+    left:0;
+    top:calc(-1 * var(--lift));
+    fill:none;
+    z-index:-1;
+  }
+  .el-wire path {stroke:var(--wire);stroke-width:1.2;vector-effect:non-scaling-stroke}
+  .el-wire .el-run {stroke:var(--wire-spark);stroke-dasharray:2 92;stroke-width:2;stroke-linecap:round;stroke-dashoffset:-52}
+  .el-orbit:has(.linked) .el-wire.off {opacity:.42}
+  .el-wire.done path {stroke:var(--wire-done)}
+  .el-wire.done .el-run {stroke:var(--aqua)}
+  .el-wire.pending path {stroke:var(--wire-paused);stroke-dasharray:2 5}
+  .el-wire.pending .el-run {display:none}
+  .el-orbit .el-wire:is(.traced,.start,.interpreting,.current-step) {opacity:1}
+  .el-wire:is(.traced,.start,.interpreting,.current-step) path {stroke:var(--aqua)}
+  .el-wire:is(.traced,.start,.interpreting,.current-step) .el-run {display:block;stroke:var(--wire-run);stroke-dasharray:12 74;stroke-width:2;filter:drop-shadow(0 0 4px var(--wire-glow))}
+  #taskMap .el-orbit :is(button.node,button.root-node) {
+    position:absolute;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0;
+    margin:0;
+    border:none;
+    text-align:center;
+    gap:0;
+    transition:color .15s,filter .15s;
+    background:none;
+    box-shadow:none;
+    isolation:isolate;
+    border-radius:10px;
+    min-width:0;
+  }
+  #taskMap .el-orbit button.node {
+    width:28%;
+    top:calc(var(--el-y) - var(--lift) - var(--chip) / 2);
+    left:var(--el-x);
+    transform:translateX(-50%);
+    height:auto;
+    line-height:1.3;
+    color:var(--orbit-ink);
+    --halo:var(--chip-ink);
+    --edge:var(--chip-edge);
+  }
+  #taskMap .el-orbit .node:is(.done,.start,.interpreting) {--halo:var(--aqua);--edge:var(--chip-complete)}
+  #taskMap .el-orbit .node.pending {--halo:var(--chip-wait);--edge:var(--chip-wait-line)}
+  #taskMap .el-orbit :is(.node,.root-node):hover {background:none}
+  #taskMap .el-orbit .node .node-icon {
+    display:grid;
+    place-items:center;
+    height:var(--chip);
+    width:var(--chip);
+    border-radius:50%;
+    border:1px solid var(--edge);
+    color:var(--halo);
+    background:radial-gradient(ellipse at 50% 0%,var(--chip-light),transparent 80%),var(--chip-base);
+    box-shadow:0 0 0 4px var(--chip-shadow),inset 0 0 14px var(--chip-inset);
+    transition:box-shadow .2s,border-color .2s,color .2s;
+  }
+  #taskMap .el-orbit .node .node-icon .ico {width:49%;height:49%;stroke-width:1.75}
+  #taskMap .el-orbit .node .node-copy {
+    width:100%;
+    text-align:center;
+    margin-top:8px;
+    gap:3px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    flex:none;
+  }
+  #taskMap .el-orbit .node-copy strong {
+    font-weight:550;
+    font-size:var(--font-node);
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  #taskMap .el-orbit .node-copy small {font-size:var(--font-detail);font-weight:450}
+  #taskMap .el-orbit .node:not(.done,.pending,.start,.interpreting) small {display:none}
+  #taskMap .el-orbit .node[data-idle] {opacity:.6}
+  #taskMap .el-orbit .node>.ico {
+    display:block;
+    position:absolute;
+    right:calc(50% - var(--chip) / 2 - 5px);
+    top:-2px;
+    background:var(--chip-mark);
+    border-radius:50%;
+    color:var(--halo);
+    width:17px;
+    height:17px;
+  }
+  #taskMap .el-orbit .node-model {
+    position:absolute;
+    right:calc(50% - var(--chip) / 2 - 17px);
+    top:calc(var(--chip) - 12px);
+    color:var(--mode-name);
+    background:var(--mode-bg);
+  }
+  #taskMap .el-orbit .node-model.fallback {color:var(--mode-alert);background:var(--mode-warning)}
+  #taskMap .el-orbit button.node:is(:hover,:focus-visible,.current-step,.start,.interpreting) {
+    color:var(--chip-title);
+    opacity:1;
+    --halo:var(--chip-hot);
+    --edge:var(--aqua);
+  }
+  #taskMap .el-orbit .node:is(:hover,:focus-visible,.current-step,.start,.interpreting) .node-icon {
+    background:radial-gradient(ellipse at 50% 0%,var(--chip-from),transparent 85%),var(--chip-to);
+    box-shadow:0 0 0 4px var(--chip-outer),0 0 24px var(--chip-glow);
+  }
+  #taskMap .el-orbit button.root-node {
+    left:50%;
+    top:calc(50% - var(--lift));
+    transform:translate(-50%,-50%);
+    width:var(--core);
+    height:var(--core);
+    border-radius:50%;
+    gap:3px;
+    background:radial-gradient(circle at 50% 0%,var(--lead-from),var(--lead-to) 78%);
+    border:1px solid var(--lead-edge);
+    box-shadow:inset 0 0 26px var(--lead-inset),0 0 0 5px var(--lead-ring),0 0 43px var(--lead-light);
+    color:var(--lead-name);
+    line-height:1.3;
+  }
+  #taskMap .el-orbit .root-node::before,#taskMap .el-orbit .root-node::after {
+    content:'';
+    position:absolute;
+    inset:-10px;
+    border-radius:50%;
+    border:1px solid var(--lead-outline);
+    pointer-events:none;
+  }
+  #taskMap .el-orbit .root-node::after {
+    border-color:var(--aqua) transparent;
+    mask-image:conic-gradient(black 23deg,transparent 23deg 157deg,black 157deg 203deg,transparent 203deg 337deg,black 337deg);
+  }
+  #taskMap .el-orbit .root-node>.ico {width:27%;height:27%;stroke-width:1.6}
+  #taskMap .el-orbit .root-node strong {font-size:clamp(15px,3.9cqmin,22px)}
+  #taskMap .el-orbit .root-node .phase {font-size:var(--font-detail);padding:0;margin:0}
+  #taskMap .el-orbit .root-node small {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  html[data-scene] #taskMap .el-orbit button.root-node:hover {background:radial-gradient(ellipse at top,var(--lead-over-top),var(--lead-over-bottom))}
+  #taskMap .el-orbit .skill-fig {position:relative;top:100%;margin:0;background:var(--skill-bg)}
+  @media (prefers-reduced-motion:no-preference) {
+    #taskMap .el-orbit .root-node::after {animation:el-spin 28s linear infinite}
+    .el-wire:is(.traced,.start,.interpreting,.current-step) .el-run {animation:el-route 1.5s linear infinite}
+  }
+}
+@keyframes el-spin {to{transform:rotate(1turn)}}
+@keyframes el-route {to{stroke-dashoffset:-138}}
+@container starmap (min-width:324px) and (min-height:354px) {
+  html[data-scene] #taskMap .el-orbit button.node:is(:hover,.current-step) {background:none}
+}

@@ -1,0 +1,221 @@
+#panel:has(#blindLab) {
+  width: min(692px, 95vw);
+  max-height: 94dvh;
+  background: var(--night-paper, #fff);
+}
+
+#panel:has(#blindLab)::backdrop {
+  background: #141b2ab8;
+  backdrop-filter: blur(7px);
+}
+
+#panel:has(#blindLab) .modal-title {
+  padding-block: 12px;
+}
+
+#panel:has(#blindLab) #inside {
+  padding-block: 14px;
+}
+
+#blindLab {
+  font-variant-numeric: tabular-nums;
+}
+
+#blindLab .blind-score,
+#blindLab .blind-tally,
+#blindLab .blind-footer,
+#blindLab .blind-subhead,
+#blindLab .blind-outcome,
+#blindLab .blind-chart > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+#blindLab .blind-score {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+#blindLab .blind-score strong {
+  color: var(--ink);
+  font-size: 17px;
+}
+
+#blindLab .blind-tally span {
+  white-space: nowrap;
+}
+
+#blindLab .blind-score b {
+  color: var(--deep);
+  font: 600 15px var(--num);
+}
+
+#blindLab .blind-chart {
+  margin: 12px 0 16px;
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+#blindLab .blind-chart strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+#blindLab .blind-chart svg {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 24vh, 200px);
+  margin: 8px auto;
+  background: repeating-linear-gradient(to bottom, var(--pale) 0 1px, transparent 1px 25%);
+}
+
+#blindLab .blind-revealed {
+  margin: 8px 0;
+  padding-block: 6px;
+}
+
+#blindLab .blind-revealed svg {
+  height: clamp(60px, 10vh, 114px);
+  margin: 4px auto;
+}
+
+#blindLab .blind-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+#blindLab .blind-choices button {
+  height: 48px;
+  font-size: 16px;
+  padding: 0 6px;
+}
+
+#blindLab .blind-choices [data-blind="up"] {
+  color: var(--wine);
+  border-color: var(--night-coral-edge, #dfb6c2);
+}
+
+#blindLab .blind-choices [data-blind="down"] {
+  color: var(--night-teal, #066f65);
+  border-color: var(--night-mint-edge, #abd9d4);
+}
+
+#blindLab .blind-choices [data-blind="up"]:hover {
+  background: var(--pink);
+}
+
+#blindLab .blind-choices [data-blind="down"]:hover {
+  background: var(--night-mint-bg, #e8f6f2);
+}
+
+#blindLab .blind-outcome b {
+  font: 650 23px/1.3 var(--num);
+}
+
+#blindLab .blind-picks {
+  margin: 5px 0;
+}
+
+#blindLab .blind-picks th,
+#blindLab .blind-picks td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+#blindLab .blind-picks tbody th {
+  color: var(--ink);
+  background: transparent;
+  font-size: inherit;
+  font-weight: 550;
+}
+
+#blindLab .blind-picks td:nth-child(2) {
+  font: 600 15px var(--num);
+}
+
+#blindLab .blind-hit {
+  color: var(--night-teal, #066f65);
+}
+
+#blindLab .blind-validation {
+  margin-top: 11px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+#blindLab .blind-rates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 9px 0 6px;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+#blindLab .blind-rates > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+
+#blindLab .blind-rates dd {
+  margin: 2px 0 0;
+  font: 650 21px/1.25 var(--num);
+}
+
+#blindLab .blind-rates div:first-child dd {
+  color: var(--wine);
+}
+
+#blindLab .blind-rates div:nth-child(2) dd {
+  color: var(--teal);
+}
+
+#blindLab .blind-footer {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+#blindLab .blind-footer .fine {
+  flex: 1 1 150px;
+}
+
+#blindLab .blind-wait,
+#blindLab [role="alert"] {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--soft);
+}
+
+@media (max-width: 540px) {
+  #blindLab .blind-tally {
+    width: 100%;
+    gap: 4px 8px;
+    font-size: 12px;
+  }
+
+  #blindLab .blind-tally b { font-size: 13px }
+  #blindLab .blind-choices { gap: 8px }
+  #blindLab .blind-footer .plain { padding: 0 }
+  #blindLab .blind-chart > div { gap: 4px 8px; font-size: 12px }
+  #blindLab .blind-chart strong { font-size: 13px }
+  #blindLab .blind-picks th, #blindLab .blind-picks td { padding-inline: 3px; font-size: 13px }
+  #blindLab .blind-picks td:nth-child(2) { font-size: 13px }
+  #blindLab .blind-rates > div + div { padding-left: 8px }
+  #blindLab .blind-rates dd { font-size: 18px }
+
+  #blindLab .blind-log .scroll { margin-top: 10px }
+  #blindLab .blind-log table { white-space: normal; table-layout: fixed }
+  #blindLab .blind-log th, #blindLab .blind-log td {
+    font-size: 12px;
+    padding: 8px 2px;
+    text-align: center;
+  }
+  #blindLab .blind-log th:first-child { width: 24% }
+}

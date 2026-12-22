@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+\documentclass[UTF8,12pt,fontset=fandol,a4paper]{ctexart}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=5mm]{geometry}
+\usepackage{booktabs,tabularx,array,amsmath,amssymb,graphicx,fancyhdr,xcolor,hyperref,enumitem,caption}
+\definecolor{ink}{HTML}{690D20}\definecolor{mute}{HTML}{56585A}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,bookmarksnumbered=true,pdftitle={极端事件对A股市场影响的因果性分析——以春节复市、金融委会议与“九二四”政策为例},pdfauthor={汇报人A、汇报人B、汇报人C、汇报人D}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 金融数据分析导论 \quad 期末综合项目 E}
+\fancyhead[R]{\small 三次极端事件的量价反应}
+\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\Large\bfseries\color{ink}\raggedright,beforeskip=14pt,afterskip=5pt},
+subsection={format=\large\bfseries\raggedright,beforeskip=9pt,afterskip=3pt}}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt plus .5pt}\linespread{1.12}
+\setlist{nosep,leftmargin=2em}\setcounter{tocdepth}{1}\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[section]{placeins}
+\usepackage{float}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.09}\renewcommand{\floatpagefraction}{.82}
+\setlength{\floatsep}{9pt}\setlength{\textfloatsep}{10pt}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tabnote}[1]{\par\noindent{\small\color{mute}#1}\par}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{4em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small 金融数据分析导论 \hfill 期末综合项目 · E 方向}\par\vspace{9pt}
+{\noindent\fontsize{23}{31}\selectfont\bfseries 极端事件对A股市场影响的因果性分析\par}
+{\noindent\large ——以春节复市、金融委会议与“九二四”政策为例\par}
+\noindent{\small 汇报人 A \quad 汇报人 B \quad 汇报人 C \quad 汇报人 D}\par\vspace{6pt}\hrule\vspace{6pt}
+\noindent\textbf{摘要}\quad 期中股债配置报告用 120 日滚动相关刻画市场状态，尚未区分事件当天的重新定价、随后数日的风格分化与成交变化。本文使用同一批指数的日行情，研究三次消息到达国内市场后的量价反应。时间断点回归（RDD）估计沪深 300 在分界处的局部跳跃；双重差分（DID）估计创业板指相对沪深 300 的五日变化；工具变量（IV）检验境外信息能否识别相对成交活跃度对相对收益的影响。最后以滚动行情排名分派风险和执行核查，再按实际收盘逐步更新风格反应与市场重估，分别核算三个事件的首日触发情况和事前人工复核工作量。
+\par 2022 年 3 月 16 日，沪深 300 日收益的局部跳跃为 $+4.72$ 个对数点，两组日均收益的 DID 仅为 $-0.04$，反弹主要是共同市场反应。2024 年 9 月 24 日后的五个交易日，两组成交量均明显放大；创业板指相对沪深 300 的成交量 DID 为 $-22.88$ 个对数点，区间为 $[-31.15,-14.62]$。在同一组差上做局部时间断点，结果为 $-25.24$。2020 年复市后的相对收益差对窗口和事前趋势较敏感。境外下跌日对相对成交量的三个第一阶段 Wald 统计量均小于 1，全球风险还可直接影响 A 股定价，样本不足以识别量对价的结构系数。
+\par\noindent\textbf{关键词}\quad 时间断点；双重差分；工具变量；成交量；A 股
+\subsection*{事件与样本}
+\small
+\noindent\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+事件交易日 & 信息时点 & 主窗解释\\\midrule
+2020-02-03 & 延长春节休市后开市，上一收盘日为 1 月 23 日 & 当日吸收长假期间积累的信息\\
+2022-03-16 & 国务院金融委专题会议，信息于交易时段公开 & 研究反弹，期中图的风格低谷已在会前形成\\
+2024-09-24 & 国新办发布会于上午 9 时开始 & 五日窗截至 9 月 30 日，包含 9 月 26 日政治局会议消息\\\bottomrule
+\end{tabularx}\normalsize
+\par 行情沿用期中封存的四条权益指数和上证国债指数，2018-06-01 至 2026-11-06 各有 2,046 个共同交易日。估计按实际交易日取窗，参数校准均使用各事件之前的数据。样本治理与事件来源见附录。
+\par 期中图中，2024 年 9 月 23 日至 30 日，沪深 300 与国债的 120 日相关由 $-0.196$ 降至 $-0.524$，四条权益指数的六组相关同时上升。滚动窗相邻两点共享 119 日，曲线本身无法区分单日大幅涨跌、其后多日的反应及旧观测退出。这是回到原始交易日估计的起点。
+\clearpage
+\input{时间断点}
+\input{双重差分}
+\input{工具变量}
+\input{方法比较}
+\input{事件评估}
+\input{复现附录}
+\end{document}

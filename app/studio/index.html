@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-scene="night"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventLens 观澜 · A 股事件研究</title>
+<script>
+  // A direct preview link overrides the saved palette for this page only.
+  (() => {
+    let palette = new URLSearchParams(location.search).get('theme');
+    if (palette !== 'day' && palette !== 'night') {
+      try { palette = localStorage.getItem('eventlens.appearance'); } catch {}
+    }
+    if (palette === 'day') document.documentElement.dataset.scene = 'day';
+  })();
+</script>
+<link rel="stylesheet" href="/studio/screen.css">
+<link rel="stylesheet" href="/studio/chat.css">
+<link rel="stylesheet" href="/studio/blind.css">
+<link rel="stylesheet" href="/studio/compare.css">
+<link rel="stylesheet" href="/studio/brief.css">
+<link rel="stylesheet" href="/studio/sensitivity.css">
+<link rel="stylesheet" href="/studio/audit.css">
+<link rel="stylesheet" href="/studio/agent-settings.css">
+<link rel="stylesheet" href="/studio/checkpoints.css">
+<link rel="stylesheet" href="/studio/team-library.css">
+<link rel="stylesheet" href="/studio/view-guide.css">
+<link rel="stylesheet" href="/studio/terminal.css">
+<link rel="stylesheet" href="/studio/report.css">
+<link rel="stylesheet" href="/studio/skills.css">
+<link rel="stylesheet" href="/studio/scene.css">
+<link rel="stylesheet" href="/studio/threads.css">
+<link rel="stylesheet" href="/studio/night-plots.css">
+<link rel="stylesheet" href="/studio/constellation.css">
+<link rel="stylesheet" href="/studio/discovery.css">
+<link rel="stylesheet" href="/studio/library.css">
+<link rel="stylesheet" href="/studio/fusion-chat.css">
+<script defer src="/studio/icons.js"></script>
+<script defer src="/studio/night-plots.js"></script>
+<script defer src="/studio/routes.js"></script>
+<script defer src="/studio/brief.js"></script>
+<script defer src="/studio/answer-format.js"></script>
+<script defer src="/studio/skills.js"></script>
+<script defer src="/studio/app.js"></script>
+<script defer src="/studio/agent-settings.js"></script>
+<script defer src="/studio/checkpoints.js"></script>
+<script defer src="/studio/team-library.js"></script>
+<script defer src="/studio/view-guide.js"></script>
+<script defer src="/studio/scene.js"></script>
+<script defer src="/studio/discovery.js"></script>
+<script defer src="/studio/library.js"></script>
+<script defer src="/studio/threads.js"></script>
+<script defer src="/studio/constellation.js"></script>
+<script defer src="/studio/fusion-workbench.js"></script>
+<script defer src="/studio/fusion-chat.js"></script>
+<script defer src="/studio/chat.js"></script>
+<script defer src="/studio/blind.js"></script>
+<script defer src="/studio/compare.js"></script>
+<script defer src="/studio/sensitivity.js"></script>
+<script defer src="/studio/audit.js"></script>
+</head><body>
+<header><div class="top wrap">
+  <button class="brand" data-go-chat aria-label="EventLens 观澜 首页"><span class="brand-glyph" data-i="Activity"></span><span class="wordmark">Event<span>Lens</span> <b style="font-size:.83em;letter-spacing:.06em;white-space:nowrap">观澜</b></span></button>
+  <nav id="nav">
+    <button data-go-chat class="active"><span data-i="BotMessageSquare"></span>Agent 对话</button>
+    <button data-view="work"><span data-i="Layers"></span>研究工作台</button>
+    <button data-view="radar"><span data-i="Radar"></span>异动雷达</button>
+    <button data-view="predict"><span data-i="ChartSpline"></span>预测实验室</button>
+  </nav>
+  <div class="tools"><button id="eventBook" aria-label="事件库" title="事件库 · 查看已存报告"><span data-i="Database"></span><span>事件库</span></button><button id="openResearch" aria-label="小组研究" title="小组研究 · 原报告与数据表"><span data-i="BookOpen"></span><span>小组研究</span></button><button id="records" aria-label="研究记录" title="研究记录"><span data-i="History"></span><span>研究记录</span></button><button id="help" aria-label="使用说明" title="使用说明与演示自检"><span data-i="CircleHelp"></span></button>
+  <button id="themeSwap" type="button" aria-label="切换配色"></button>
+  <button id="stageMode" type="button" aria-label="进入演示模式"></button></div>
+</div></header>
+<main class="wrap">
+  <div id="boot" class="loading" role="status">正在读取本地指数行情…</div>
+  <div id="error" role="alert" hidden></div>
+  <section id="conversation" hidden></section>
+  <section id="workspace" hidden>
+  <form id="ask" onsubmit="return false">
+    <span class="spark" data-i="ScanSearch"></span>
+    <input id="question" type="search" maxlength="200" aria-label="输入研究问题" aria-controls="queryResult layer" autocomplete="off">
+    <button id="settings" type="button" class="plain" disabled><span data-i="SlidersHorizontal"></span><span>研究参数</span></button>
+    <button class="primary" id="run" type="submit" disabled><span data-i="Play"></span>运行示例</button>
+  </form>
+  <div class="suggest" id="suggest"></div>
+  <div id="queryResult" role="status" aria-atomic="true" hidden></div>
+  <div id="layer" aria-live="polite"></div>
+  </section>
+  <footer><span>第 9 组　金融数据分析导论　 / 　因果推断与事件评估</span><a href="/classic/" target="_blank" rel="noopener">原版 Dash 复盘 <span data-i="ArrowUpRight"></span></a></footer>
+</main>
+<dialog id="panel"><div class="modal-title"><h2 id="panelTitle"></h2><button aria-label="关闭" id="close"><span data-i="X"></span></button></div><div id="inside"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>

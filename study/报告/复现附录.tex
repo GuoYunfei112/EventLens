@@ -1,0 +1,30 @@
+\section*{附录 \quad 数据与复现}
+\phantomsection\addcontentsline{toc}{section}{附录　数据与复现}
+\subsection*{行情口径}
+五条指数为沪深 300（000300）、创业板指（399006）、中证 500（000905）、上证综指（000001）及上证国债指数（000012）。国内原始数据来自期中保存的腾讯日 K 和新浪对照行情。代码按字符串保存，代码和日期共同构成唯一键。五指各有 2,046 个共同交易日，原始量价记录共 10,230 条；每条指数有 1,970 日能以第二来源核对。双源收盘最大差约 0.0051 个指数点。权益成交量以手记，三条权益指数乘 100 后与新浪股数逐日一致，创业板指的尾差不超过 99 股。债券交易量只保留在原始快照，股票量回归使用权益指数自身成交手数。期中第 6 页两图用这套价格重建，七条曲线各 1,902 个观测与原库逐点核对。
+\par 事件数是三次，指数数量是五条，日线记录数是 10,230 条，三者代表不同的样本规模。主要推断按交易日处理序列相关，保留复市急跌、会议日反弹和节前放量等极端观测。国内节假日不补价，不把停市日作为零收益日。境外变量只纳入本次开盘前已经结束的美股交易日；前一 A 股开盘以后没有新增美股收盘的日期，境外累计收益记零。所有价格指数均不含持有 ETF 的交易成本、折溢价与管理费。
+\subsection*{计算与验收}
+在包根目录执行 \file{python reproduce.py}。国内数值可从随包行情快照起算；境外回归默认从附带的正规方程矩及 HAC 所需滞后乘积重做，另提供本地 FRED 源文件或刷新原始行情的入口。可按下表定位报告中使用的结果。\par
+\begin{table}[htbp]\centering\small
+\caption{结果与代码索引}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+内容 & 估计入口（research 目录） & 主要数值输出（results 目录）\\\midrule
+行情与事件窗 & \file{prepare_data.py}、\file{estimate.py} & \file{event_panel.csv}、\file{event_windows.csv}\\
+局部时间断点 & \file{estimate.py}、\file{method_checks.py} & \file{rdit.csv}、\file{method_checks/}\\
+双差及趋势诊断 & \file{estimate.py}、\file{compare_methods.py} & \file{main.csv}、\file{pretrends.csv}、\file{method_comparison/}\\
+工具变量及境外信息 & \file{context.py}、\file{iv_equations.py} & \file{context/iv_equations.csv}、\file{context/iv_weak_robust.csv}\\
+分阶段回放与历史核查量 & \file{event_monitor.py}、\file{event_screen.py} & \file{event_monitor/replay.csv}、\file{event_monitor/screening.csv}\\\bottomrule
+\end{tabularx}\end{table}
+\par DuckDB 的 \file{daily_index}、\file{event_calendar} 和 \file{provenance} 分别保存行情、事件与数据状态。工作流完成需求选择、取数、市场基线、DID 与 RDD 估计、报告生成及人工确认。使用同一计算内核的 Dash 看板可切换事件、结果、比较组和窗口，同时显示原始路径与局部拟合；报告数字直接读取估计结果。外部模型仅辅助解释识别限制。无 Key 或服务故障时使用模板，缺少真实文件时使用明确标记的内存样本演示。
+\par 事件评估看板按所选事件与截止收盘展示当时可计算的指标。原有工作流通过 24 项用例，另核对三个事件共九个回放截面的可用日期与截至该日的估计。数据库与离线研究程序逐项对照 60 个统计数，误差均低于 $10^{-8}$；7 项报告数字可回查源表。浏览器另行检验选择、出错恢复和确认下载。断点估计经独立的 WLS 与 HAC 实现复核，二元工具的两条斜率也由分组均值之差复核。分析程序、排版和初稿使用 AI 辅助，原始数据与验证记录随包保存。
+\subsection*{参考文献与资料}
+\begin{enumerate}[leftmargin=2em,label={[\arabic*]}]
+\item Huang, W. \textit{Regression Discontinuity Designs (RDD)}. National School of Development, Peking University, pp.~4--10, 46--51, 57.
+\item Huang, W. \textit{Instrumental Variables (IV)}. National School of Development, Peking University, pp.~11--20, 33, 56--59.
+\item 第 9 组，《五年资金的股债配置》，期中报告、汇报第 6--7 页及数据。
+\item 上海证券交易所，\href{https://www.sse.com.cn/star/media/news/c/c_20200127_4991583.shtml}{2020 年春节休市相关安排}；国务院金融稳定发展委员会，\href{https://www.csrc.gov.cn/csrc/c100028/c2095938/content.shtml}{2022 年 3 月 16 日专题会议}；国务院新闻办公室，\href{https://www.csrc.gov.cn/csrc/c106311/c7508374/content.shtml}{2024 年 9 月 24 日金融支持经济高质量发展发布会}；新华社，\href{https://www.mofcom.gov.cn/syxwfb/art/2024/art_e17e66e23bfb492e99804b1dfa620321.html}{9 月 26 日政治局会议通稿}。
+\item S\&P Dow Jones Indices LLC / FRED，\href{https://fred.stlouisfed.org/series/SP500}{S\&P 500 日收盘序列}。
+\item Hausman, C. and Rapson, D. S. (2018). \href{https://doi.org/10.1146/annurev-resource-121517-033306}{Regression Discontinuity in Time: Considerations for Empirical Applications}. \textit{Annual Review of Resource Economics}, 10, 533--552.
+\item Roth, J. (2022). \href{https://doi.org/10.1257/aeri.20210236}{Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends}. \textit{American Economic Review: Insights}, 4, 305--322.
+\item Newey, W. K. and West, K. D. (1987). \href{https://doi.org/10.2307/1913610}{A Simple, Positive Semi-definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix}. \textit{Econometrica}, 55, 703--708.
+\end{enumerate}

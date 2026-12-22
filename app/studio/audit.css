@@ -1,0 +1,143 @@
+#panel:has(#forecastAudit) {
+  width:min(780px, 96vw);
+  max-height:94dvh;
+}
+
+#panel:has(#forecastAudit) .modal-title { padding-block:14px }
+#inside:has(#forecastAudit) { padding-block:14px 18px }
+.audit-head small { margin-left:6px }
+#auditSummary {
+  display:flex;
+  gap:8px 28px;
+  flex-wrap:wrap;
+  align-items:baseline;
+  font-size:15px;
+  margin:12px 0;
+}
+#auditSummary strong {
+  margin-inline:3px;
+  font:650 23px/1.4 var(--num);
+  color:var(--wine);
+}
+#auditSummary b { margin-left:4px }
+#auditFilters {
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:8px;
+}
+#forecastAudit[data-page="coverage"] #auditFilters {
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+}
+#forecastAudit [data-audit-filter] {
+  border:1px solid var(--line);
+  background:var(--pale);
+  border-radius:9px;
+  min-height:36px;
+  padding:5px 12px;
+}
+#auditFilters [data-audit-filter] {
+  min-height:52px;
+  font-size:15px;
+  justify-content:space-between;
+}
+#auditFilters strong { font:650 22px/1.3 var(--num) }
+#forecastAudit [data-audit-filter]:hover { border-color:var(--night-coral-edge, #d8a4b1) }
+#forecastAudit [data-audit-filter][aria-pressed="true"] {
+  background:var(--pink);
+  border-color:var(--wine);
+  color:var(--deep);
+}
+#auditRule,#auditEmpty {
+  color:var(--soft);
+  font-size:14px;
+  line-height:1.55;
+  margin:10px 0 14px;
+}
+#auditEmpty { text-align:center; padding:20px 0 }
+.audit-tools { font-size:14px; margin:0 0 10px }
+#auditExport { height:36px; padding-inline:11px }
+#auditExport svg { width:16px }
+.audit-scroll {
+  max-height:clamp(160px, 43dvh, 435px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+.audit-scroll th {
+  position:sticky;
+  top:0;
+  z-index:1;
+  font-size:14px;
+}
+.audit-scroll td { font-size:15px }
+.audit-scroll td,.audit-scroll th { padding:9px 12px }
+.audit-scroll tbody tr:hover { background:var(--pale) }
+
+@media(max-width:670px) {
+  #inside:has(#forecastAudit) { padding:12px }
+  #auditSummary { font-size:14px; gap:2px 12px }
+  #auditSummary strong { font-size:19px }
+  #auditFilters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  #auditFilters [data-audit-filter] {
+    font-size:14px;
+    min-height:42px;
+    padding:5px 10px;
+  }
+  #auditFilters strong { font-size:19px }
+  #forecastAudit[data-page="coverage"] #auditFilters button {
+    flex-direction:column;
+    justify-content:center;
+    gap:0;
+    font-size:13px;
+  }
+  .audit-head { gap:8px }
+  .audit-head .seg { display:grid; grid-template-columns:1fr 1fr; width:100% }
+  .audit-head small,#auditRule,.audit-tools { font-size:13px }
+  .audit-tools,.audit-tools .row { gap:6px }
+  #auditExport { font-size:13px; padding-inline:7px }
+  #auditExport svg { display:none }
+  .audit-scroll { max-height:clamp(170px, 34dvh, 330px) }
+  .audit-scroll thead {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+  }
+  .audit-scroll tbody { display:block }
+  .audit-scroll tr {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px 0;
+    padding:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .audit-scroll td {
+    font-size:14px;
+    padding:0;
+    border:none;
+    text-align:left;
+  }
+  .audit-scroll td:first-child { grid-area:1/1/2/3; font-weight:600 }
+  .audit-scroll td:last-child { grid-area:1/3; color:var(--wine); text-align:right }
+  .audit-scroll td:nth-child(4) { text-align:right }
+  .audit-scroll td::before { display:block; color:var(--soft); font-size:12px }
+  #forecastAudit[data-page="accuracy"] td:nth-child(2)::before { content:"模型判涨概率" }
+  #forecastAudit[data-page="accuracy"] td:nth-child(3)::before { content:"基准判涨概率" }
+  #forecastAudit[data-page="accuracy"] td:nth-child(4)::before { content:"实际涨跌" }
+  #forecastAudit[data-page="coverage"] td:first-child { grid-area:1/1; font-size:13px }
+  #forecastAudit[data-page="coverage"] td:nth-child(2) { grid-area:1/2; font-size:13px }
+  #forecastAudit[data-page="coverage"] td:first-child::before { content:"预测起点" }
+  #forecastAudit[data-page="coverage"] td:nth-child(2)::before { content:"第 5 日" }
+  #forecastAudit[data-page="coverage"] td:nth-child(3) { grid-column:1/3 }
+  #forecastAudit[data-page="coverage"] td:nth-child(3)::before { content:"预测区间" }
+  #forecastAudit[data-page="coverage"] td:nth-child(4)::before { content:"实际收益" }
+}
+@media(max-width:350px) {
+  .audit-scroll tr { padding-inline:6px }
+  #forecastAudit[data-page="coverage"] td { font-size:13px }
+}
+/* Apply the selected state in the same frame as the filtered rows. */
+#forecastAudit [data-audit-tab],#forecastAudit [data-audit-filter] { transition:none }
+#forecastAudit .seg button.selected { background:var(--night-paper, white); color:var(--wine) }

@@ -1,0 +1,81 @@
+/* Shared light and dark archive. The print renderer takes only .summary-sheet. */
+#panel:has(#eventShelf){width:min(838px,95vw);max-height:92dvh}
+#panel:has(#eventShelf) .modal-title{padding-block:15px}
+#panel:has(#eventShelf) #inside{padding-block:15px}
+#eventShelf{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#eventShelf :is(.lib-tools,.lib-tools label,.lib-tabs,.lib-nav,.lib-export,.lib-switch,.lib-removed,.lib-item){
+  display:flex;align-items:center;gap:12px;min-width:0
+}
+#eventShelf .lib-tools label{background:var(--pale);border:1px solid var(--edge);border-radius:9px;flex:1;padding:0 12px;color:var(--soft)}
+#eventShelf .lib-tools label:focus-within{border-color:var(--focus)}
+#eventFind{border:0;outline:none;background:transparent;min-width:0;flex:1;height:40px;color:var(--ink);padding:0;font:inherit;font-size:15px}
+#eventShelf button{gap:6px;font-size:14px}
+#eventShelf .ico{width:17px;height:17px;flex:none}
+#eventShelf .lib-tabs{border-bottom:1px solid var(--line);gap:18px;padding-top:9px}
+#eventShelf .lib-tabs button{padding-block:10px;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--soft)}
+#eventShelf .lib-tabs button[aria-pressed=true]{font-weight:640;color:var(--focus);border-color:var(--focus)}
+#libCount{margin-left:auto;font-size:13px}
+#eventShelf :is(.lib-day,.lib-item){border-bottom:1px solid var(--line)}
+#eventShelf .lib-open{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:3px 15px;text-align:left;white-space:normal;width:100%;min-width:0;padding:16px 8px;border-radius:8px}
+#eventShelf .lib-open>*{grid-column:1}
+#eventShelf .lib-open:hover{background:var(--wash)}
+#eventShelf .lib-open .ico{grid-row:1 / span 3;grid-column:2;color:var(--soft)}
+#eventShelf .lib-open .lib-meta{font-size:13px;font-weight:550;color:var(--focus)}
+#eventShelf .lib-open strong{font-size:16px;color:var(--ink)}
+#eventShelf .lib-open span:last-of-type{color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#eventShelf .lib-remove{margin:0 6px;color:var(--soft);font-size:13px}
+#eventShelf .lib-remove:hover{color:var(--wine)}
+#eventShelf .lib-more{width:100%;padding:14px 0;color:var(--focus)}
+#eventShelf .lib-empty{text-align:center;padding:38px 12px;color:var(--soft)}
+#eventShelf .lib-empty .ico{width:30px;height:30px}
+#eventShelf .lib-empty h3{margin:12px 0 0;color:var(--ink)}
+#eventShelf .lib-tip{display:block;color:var(--soft);margin:13px 0 3px;font-size:13px}
+#eventShelf .lib-nav{flex-wrap:wrap;gap:12px 18px;padding:2px 0 8px}
+#eventShelf .lib-nav button:not(.primary,.secondary),#eventShelf .lib-removed button{color:var(--focus)}
+#eventShelf .lib-switch{margin-left:auto;gap:9px;font-size:13px;color:var(--soft);white-space:nowrap}
+#eventShelf #libVersion{width:min(305px,45vw);font-size:14px;min-width:0;text-overflow:ellipsis;color:var(--ink);background:var(--frame);padding:6px 9px}
+#eventShelf .lib-removed{padding:9px 12px;border-radius:8px;font-size:14px;color:var(--soft);background:var(--pale)}
+#eventShelf .lib-export{position:sticky;bottom:-1px;z-index:2;justify-content:flex-end;flex-wrap:wrap;background:var(--frame);margin:16px 0 0;padding:14px 0 8px;border-top:1px solid var(--line)}
+#eventShelf .lib-export button:first-child{margin-right:auto}
+#eventShelf .lib-head{background:var(--pale);border-left:3px solid var(--focus);border-radius:0 11px 11px 0;padding:15px 20px;margin-top:7px;color:var(--ink)}
+#eventShelf .lib-head>small{color:var(--focus);font-size:13px;font-weight:620}
+#eventShelf .lib-head h2{font-size:21px;line-height:1.5;margin-top:4px}
+#eventShelf .lib-head p{font-size:13px;color:var(--soft);margin:6px 0 0}
+#eventShelf .lib-lead{font-size:17px;font-weight:640;line-height:1.7}
+#eventShelf .el-research-sheet h3{font-size:17px;color:var(--focus);margin:23px 0 8px}
+#eventShelf .el-research-sheet h4{margin:18px 0 8px;padding:0}
+#eventShelf .el-research-sheet h4 button{font-size:15px;white-space:normal;text-align:left;font-weight:640}
+#eventShelf .lib-scroll{overflow:auto;margin:9px 0 12px}
+#eventShelf .lib-scroll table{width:100%;white-space:normal;line-height:1.55}
+#eventShelf .lib-scroll td,#eventShelf .lib-scroll th{text-align:left;padding:9px;font-size:14px}
+#eventShelf .lib-scroll td:first-child,#eventShelf .lib-scroll th,#eventShelf .lib-scroll td:nth-child(3):last-child{white-space:nowrap}
+#eventShelf .lib-scroll :is(thead,tr:nth-child(even)){background:var(--pale)}
+#eventShelf .lib-cite a{color:var(--focus);text-decoration:none}
+#eventShelf .lib-cite a:hover{text-decoration:underline}
+#eventShelf .lib-cite .ico{vertical-align:-3px;margin-right:6px}
+@media(max-width:610px){
+  #eventFind{font-size:16px}
+  #eventShelf :is(.lib-tools,.lib-tabs,.lib-nav,.lib-export,.lib-item){gap:8px}
+  #eventShelf .lib-open{padding:12px 2px;gap:4px 5px}
+  #eventShelf .lib-open .ico,#eventShelf .lib-export .ico{display:none}
+  #eventShelf .lib-open{grid-template-columns:minmax(0,1fr)}
+  #eventShelf .lib-open strong{font-size:15px}
+  #eventShelf .lib-nav .lib-switch{width:100%;margin:0}
+  #eventShelf #libVersion{flex:1}
+  #eventShelf .lib-head{padding:12px 14px}
+  #eventShelf .lib-head h2{font-size:18px}
+  #eventShelf .lib-export button{font-size:13px;padding-inline:6px}
+  #eventShelf .lib-scroll table,#eventShelf .lib-scroll tbody{display:block}
+  #eventShelf .lib-scroll thead{display:none}
+  #eventShelf .lib-scroll tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+  #eventShelf .lib-scroll tr td{display:grid;grid-template-columns:minmax(82px,32%) minmax(0,1fr);gap:8px;padding:3px 6px;white-space:normal!important;border:0}
+  #eventShelf .lib-scroll tr td:before{content:attr(data-label);color:var(--soft)}
+}
+@media print{
+  .el-research-sheet.print-sheet .lib-head{border-bottom:1pt solid;padding-bottom:4pt;break-inside:avoid}
+  .el-research-sheet.print-sheet .lib-head h2{font-size:15pt}
+  .el-research-sheet.print-sheet .lib-scroll{overflow:visible}
+  .el-research-sheet.print-sheet table{width:100%;white-space:normal}
+  .el-research-sheet.print-sheet .ico{display:none}
+  .el-research-sheet.print-sheet h4 button{display:inline;color:black;white-space:normal;font-size:10pt}
+}
